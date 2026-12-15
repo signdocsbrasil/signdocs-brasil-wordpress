@@ -8,7 +8,7 @@ namespace SignDocsBrasil\WordPress\Auth;
  * Custom capability model for fine-grained authorization beyond
  * WordPress's default `manage_options` / `edit_posts`.
  *
- *   signdocs_manage     → configure credentials, webhook, branding
+ *   signdocs_manage     → configure credentials, webhook
  *   signdocs_send       → create signing sessions from WP admin
  *   signdocs_verify     → use the verify UI / CLI to inspect evidence
  *   signdocs_view_logs  → read the audit log table

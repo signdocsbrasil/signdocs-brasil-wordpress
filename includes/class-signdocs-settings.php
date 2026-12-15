@@ -152,26 +152,6 @@ final class Signdocs_Settings
             'name' => 'signdocs_webhook_secret_enc',
             'type' => 'password',
         ]);
-
-        // --- Appearance ---
-        add_settings_section('signdocs_appearance', __('Aparência', 'signdocs-brasil'), '__return_false', self::PAGE_SLUG);
-
-        register_setting(self::OPTION_GROUP, 'signdocs_brand_color', [
-            'type' => 'string',
-            'default' => '#0066FF',
-            'sanitize_callback' => 'sanitize_hex_color',
-        ]);
-        register_setting(self::OPTION_GROUP, 'signdocs_logo_url', [
-            'type' => 'string',
-            'default' => '',
-            'sanitize_callback' => 'esc_url_raw',
-        ]);
-
-        add_settings_field('signdocs_brand_color', __('Cor da Marca', 'signdocs-brasil'), [$this, 'render_color_field'], self::PAGE_SLUG, 'signdocs_appearance');
-        add_settings_field('signdocs_logo_url', __('URL do Logotipo', 'signdocs-brasil'), [$this, 'render_text_field'], self::PAGE_SLUG, 'signdocs_appearance', [
-            'name' => 'signdocs_logo_url',
-            'type' => 'url',
-        ]);
     }
 
     // --- Field Renderers ---
@@ -270,12 +250,6 @@ final class Signdocs_Settings
             checked($checked, true, false),
             esc_html($args['label']),
         );
-    }
-
-    public function render_color_field(): void
-    {
-        $value = get_option('signdocs_brand_color', '#0066FF');
-        printf('<input type="color" name="signdocs_brand_color" value="%s">', esc_attr($value));
     }
 
     public function render_webhook_url(): void

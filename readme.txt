@@ -5,7 +5,7 @@ Tags: electronic signature, digital signature, woocommerce, contracts, icp-brasi
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,7 +106,7 @@ On activation, the plugin:
    * **Private Key JWT (ES256)** — PEM-encoded private key + Key ID; the public key is registered separately with SignDocs. Preferred by regulated customers that cannot store a shared secret in the database
 3. Click "Test Connection"
 4. Select the environment: HML (sandbox for testing) or Production
-5. Configure the signing defaults (policy, locale, mode, brand color, logo)
+5. Configure the signing defaults (policy, locale, mode)
 6. Click "Register Webhook" — the plugin calls the API endpoint, receives the HMAC secret, and stores it encrypted
 7. (Optional) Configure `signdocs_trusted_proxies` with trusted CIDR ranges if your site sits behind CloudFront, Cloudflare, or an nginx proxy, so the anonymous-signing rate limiter and audit log see the real client IP
 
@@ -250,7 +250,7 @@ Each action receives `$post_id` (of the `signdocs_signing` or `signdocs_envelope
 
 **Capabilities:**
 
-* `signdocs_manage` — Configure credentials, webhook, branding; manage other users' envelopes
+* `signdocs_manage` — Configure credentials and webhook; manage other users' envelopes
 * `signdocs_send` — Create sessions and envelopes
 * `signdocs_verify` — Use the Verify page and inspect evidence
 * `signdocs_view_logs` — Access the audit log and export CSV
@@ -344,7 +344,7 @@ The plugin accepts PDFs up to 15 MB. For larger files, increase `upload_max_file
 
 = Does it work with any WordPress theme? =
 
-Yes. The plugin uses minimal styles and respects your theme's CSS hierarchy. The button can be customized via a CSS class or via the brand color setting.
+Yes. The plugin uses minimal styles and respects your theme's CSS hierarchy. The button can be styled through the `class` attribute of the shortcode.
 
 = Is signer data secure? =
 
@@ -352,7 +352,7 @@ Yes. API credentials are encrypted in the database (AES-256-CBC with a key deriv
 
 = Can I customize the look of the signing page? =
 
-Yes. Configure the brand color and logo in the plugin settings. The page hosted at `sign.signdocs.com.br` will display your visual identity. For deeper customization, contact support — corporate-level theming is available on the Enterprise plan.
+No, not through the plugin. The signing page at `sign.signdocs.com.br` always shows the SignDocs Brasil identity. Showing a company's own name, logo and colours on the signing page is available only to API integrators, under a separate Brand Customization agreement signed with SignDocs Brasil and enabled by SignDocs for that account. Even then, the signing page keeps the elements that identify SignDocs Brasil. Contact SignDocs Brasil for details.
 
 = Does it work behind CloudFront / Cloudflare / nginx proxy? =
 
@@ -376,6 +376,13 @@ Yes. All user-facing strings are translatable (`signdocs-brasil` text domain) an
 10. WooCommerce order email with the signing link
 
 == Changelog ==
+
+= 1.4.2 =
+
+Removes settings that did nothing, and corrects what this page said about them.
+
+* **The "Aparência" settings (brand colour and logo URL) never had any effect.** The plugin saved them but never sent them anywhere: the signing page always showed the SignDocs Brasil identity, and the button did not use the colour either. The section is removed from Settings so it no longer suggests otherwise. Values already saved stay in the database untouched and are removed on uninstall, as before.
+* **This page promised the signing page would display your visual identity.** It did not, and it is not something the plugin can turn on. The FAQ now says how brand customization of the signing page actually works: only for API integrators, under a separate agreement with SignDocs Brasil.
 
 = 1.4.1 =
 
@@ -565,6 +572,9 @@ Hardening release + alignment with SignDocs PHP SDK 1.3.0.
 * Trilingual: pt-BR, en, es
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Removes the brand colour and logo settings, which never changed the signing page. Nothing else changes; signing works exactly as before.
 
 = 1.4.1 =
 Fixes a silent failure: when the local tracking record could not be created, nothing reported it and the signature never appeared in the admin list, even though signing itself worked. Only affected failures, not ordinary signings.
